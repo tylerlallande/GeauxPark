@@ -6,7 +6,7 @@ import '../models/parking_lot_layout.dart';
 import '../repositories/parking_repository.dart';
 import '../theme/app_theme.dart';
 
-class ParkingLotLayoutScreen extends StatelessWidget {
+class ParkingLotLayoutScreen extends StatefulWidget {
   const ParkingLotLayoutScreen({
     super.key,
     required this.lot,
@@ -17,12 +17,38 @@ class ParkingLotLayoutScreen extends StatelessWidget {
   final ParkingLotLayoutRepository repository;
 
   @override
+  State<ParkingLotLayoutScreen> createState() => _ParkingLotLayoutScreenState();
+}
+
+class _ParkingLotLayoutScreenState extends State<ParkingLotLayoutScreen> {
+  late Future<ParkingLotLayout?> _layoutFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadLayout();
+  }
+
+  @override
+  void didUpdateWidget(covariant ParkingLotLayoutScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.lot.id != widget.lot.id ||
+        oldWidget.repository != widget.repository) {
+      _loadLayout();
+    }
+  }
+
+  void _loadLayout() {
+    _layoutFuture = widget.repository.fetchParkingLotLayout(widget.lot.id);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(strings.lotSpaces(lot.name))),
+      appBar: AppBar(title: Text(strings.lotSpaces(widget.lot.name))),
       body: FutureBuilder<ParkingLotLayout?>(
-        future: repository.fetchParkingLotLayout(lot.id),
+        future: _layoutFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState != ConnectionState.done) {
             return const Center(child: CircularProgressIndicator());
