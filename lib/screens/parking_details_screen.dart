@@ -82,7 +82,6 @@ class _ParkingDetailsScreenState extends State<ParkingDetailsScreen> {
   }
 
   Future<LatLng?> _getCurrentLocation() async {
-    if (_currentLocation != null) return _currentLocation;
     if (_isLocating) return null;
     setState(() {
       _isLocating = true;

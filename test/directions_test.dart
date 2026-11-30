@@ -5,6 +5,8 @@ import 'package:geolocator/geolocator.dart';
 import 'package:geauxpark/data/parking_locations.dart';
 import 'package:geauxpark/data/sample_parking_lots.dart';
 import 'package:geauxpark/screens/parking_map_screen.dart';
+import 'package:geauxpark/screens/parking_details_screen.dart';
+import 'package:geauxpark/repositories/bundled_parking_repository.dart';
 import 'package:geauxpark/services/directions_service.dart';
 import 'package:latlong2/latlong.dart' show LatLng;
 
@@ -38,6 +40,8 @@ class _FakeDirections extends DirectionsService {
 }
 
 class _FakeLocationPlatform extends GeolocatorPlatform {
+  LatLng origin = const LatLng(30.42, -91.18);
+  int positionReads = 0;
   bool enabled = true;
   LocationPermission permission = LocationPermission.denied;
   LocationPermission granted = LocationPermission.whileInUse;
@@ -59,9 +63,10 @@ class _FakeLocationPlatform extends GeolocatorPlatform {
     LocationSettings? locationSettings,
   }) async {
     settings = locationSettings;
+    positionReads++;
     return Position(
-      latitude: 30.42,
-      longitude: -91.18,
+      latitude: origin.latitude,
+      longitude: origin.longitude,
       timestamp: DateTime(2026, 11, 4),
       accuracy: 5,
       altitude: 0,
@@ -88,6 +93,46 @@ Future<void> pumpMap(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('details directions refresh the origin after the user moves', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1000, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final original = GeolocatorPlatform.instance;
+    addTearDown(() => GeolocatorPlatform.instance = original);
+    final platform = _FakeLocationPlatform();
+    GeolocatorPlatform.instance = platform;
+    final origins = <LatLng>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ParkingDetailsScreen(
+          lot: sampleParkingLots.first,
+          repository: const BundledParkingRepository(),
+          initiallySaved: false,
+          onOpenMapDirections: (request) => origins.add(request.$2),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    Future<void> requestDirections() async {
+      final button = find.widgetWithText(FilledButton, 'Get directions');
+      await tester.ensureVisible(button);
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Calculate route'));
+      await tester.pumpAndSettle();
+    }
+
+    await requestDirections();
+    final firstOrigin = platform.origin;
+    platform.origin = const LatLng(30.43, -91.19);
+    await requestDirections();
+    expect(platform.positionReads, 2);
+    expect(origins, [firstOrigin, platform.origin]);
+  });
+
   test(
     'fresh location requests permission and high accuracy with a timeout',
     () async {
