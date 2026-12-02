@@ -289,6 +289,11 @@ class _AppShellState extends State<AppShell> {
   }
 
   void _startSwipe(PointerDownEvent event) {
+    // The map and its filter chips own horizontal gestures on this tab.
+    if (_selectedIndex == 1) {
+      _resetSwipe();
+      return;
+    }
     _swipePointer = event.pointer;
     _swipeStartPosition = event.position;
     _swipeStartTime = DateTime.now();

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geauxpark/data/sample_parking_lots.dart';
 import 'package:geauxpark/main.dart';
@@ -170,7 +171,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Parking map'), findsOneWidget);
 
-    await tester.drag(pages, const Offset(-500, 0));
+    await tester.drag(find.byType(FlutterMap), const Offset(-200, 0));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      1,
+    );
+    await tester.drag(find.byType(FlutterMap), const Offset(200, 0));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      1,
+    );
+    await tester.drag(
+      find.byKey(const ValueKey('map-lot-type-filters')),
+      const Offset(-200, 0),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      1,
+    );
+    await tester.tap(find.text('Saved'));
     await tester.pumpAndSettle();
     expect(find.text('Saved parking'), findsOneWidget);
 
