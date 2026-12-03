@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import '../models/parking_availability.dart';
+
 import 'package:http/http.dart' as http;
 import 'package:flutter/foundation.dart';
 
@@ -29,6 +31,42 @@ class ApiParkingRepository
   final ParkingRepository fallback;
   final Duration timeout;
   final http.Client _client;
+  Future<Map<String, OccupancyReport>> fetchAvailability() async =>
+      _decodeAvailability(
+        await _client.get(baseUri.resolve('/availability')).timeout(timeout),
+      );
+
+  Future<Map<String, OccupancyReport>> submitAvailability(
+    OccupancyReport report,
+    String reporter,
+  ) async => _decodeAvailability(
+    await _client
+        .post(
+          baseUri.resolve('/availability'),
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({...report.toJson(), 'reporter': reporter}),
+        )
+        .timeout(timeout),
+  );
+
+  Map<String, OccupancyReport> _decodeAvailability(http.Response response) {
+    if (response.statusCode != 200) {
+      throw const ParkingRepositoryException('Availability unavailable');
+    }
+    final body = jsonDecode(response.body);
+    if (body is! Map<String, dynamic> || body['reports'] is! List<dynamic>) {
+      throw const FormatException('Invalid availability response');
+    }
+    final reports = <String, OccupancyReport>{};
+    for (final item
+        in (body['reports'] as List<dynamic>)
+            .whereType<Map<String, dynamic>>()) {
+      final report = OccupancyReport.fromJson(item);
+      if (report != null) reports[report.lotId] = report;
+    }
+    return reports;
+  }
+
   final ValueNotifier<ParkingDataStatus> _dataStatus = ValueNotifier(
     ParkingDataStatus(
       mode: ParkingDataMode.offlineReference,

@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:latlong2/latlong.dart';
@@ -10,6 +13,7 @@ import 'models/parking_details.dart';
 import 'models/parking_permit.dart';
 import 'models/parking_availability.dart';
 import 'repositories/bundled_parking_repository.dart';
+import 'repositories/api_parking_repository.dart';
 import 'repositories/local_occupancy_report_repository.dart';
 import 'repositories/parking_repository.dart';
 import 'screens/home_screen.dart';
@@ -42,6 +46,11 @@ class _AppShellState extends State<AppShell> {
   List<ParkingLot> _parkingLots = sampleParkingLots;
   Set<ParkingPermit> _selectedPermits = {};
   Map<String, OccupancyReport> _occupancyReports = {};
+  final _sharedReports = ValueNotifier<Map<String, OccupancyReport>>({});
+  Timer? _availabilityTimer;
+  bool _refreshingAvailability = false;
+  int _availabilityRevision = 0;
+  String? _reporterId;
   bool _saving = false;
   bool _savingPermits = false;
   final Set<String> _savingReportLotIds = {};
@@ -60,6 +69,57 @@ class _AppShellState extends State<AppShell> {
     _bindDataStatus(widget.parkingRepository);
     _loadSavedLots();
     _loadParkingLots();
+    if (widget.parkingRepository is ApiParkingRepository) {
+      unawaited(_refreshAvailability());
+      _availabilityTimer = Timer.periodic(
+        const Duration(seconds: 10),
+        (_) => unawaited(_refreshAvailability()),
+      );
+    }
+  }
+
+  Future<void> _refreshAvailability() async {
+    final repository = widget.parkingRepository;
+    if (repository is! ApiParkingRepository ||
+        _refreshingAvailability ||
+        _savingReportLotIds.isNotEmpty) {
+      return;
+    }
+    _refreshingAvailability = true;
+    final revision = _availabilityRevision;
+    try {
+      final reports = await repository.fetchAvailability();
+      if (mounted && revision == _availabilityRevision) {
+        _applySharedReports(reports);
+      }
+    } on Exception {
+      if (mounted &&
+          revision == _availabilityRevision &&
+          _occupancyReports.isNotEmpty) {
+        _applySharedReports({});
+      }
+    } finally {
+      _refreshingAvailability = false;
+    }
+  }
+
+  void _applySharedReports(Map<String, OccupancyReport> reports) {
+    setState(() => _occupancyReports = reports);
+    _sharedReports.value = reports;
+  }
+
+  Future<String> _getReporterId(SharedPreferences preferences) async {
+    final existing =
+        _reporterId ?? preferences.getString('availability_reporter');
+    if (existing != null) return existing;
+    final random = Random.secure();
+    final id = List.generate(
+      32,
+      (_) => random.nextInt(16).toRadixString(16),
+    ).join();
+    _reporterId = id;
+    await preferences.setString('availability_reporter', id);
+    return id;
   }
 
   @override
@@ -130,7 +190,9 @@ class _AppShellState extends State<AppShell> {
         _preferences = preferences;
         _savedLotIds = ids.toSet();
         _selectedPermits = permits;
-        _occupancyReports = reports;
+        if (widget.parkingRepository is! ApiParkingRepository) {
+          _occupancyReports = reports;
+        }
       });
     } on Exception catch (error, stackTrace) {
       recordAppError('Failed to load local app state', error, stackTrace);
@@ -219,11 +281,20 @@ class _AppShellState extends State<AppShell> {
       reportedAt: DateTime.now(),
     );
     try {
-      await LocalOccupancyReportRepository(preferences).saveReport(report);
-      if (!mounted) return false;
-      setState(
-        () => _occupancyReports = {..._occupancyReports, lot.id: report},
-      );
+      final repository = widget.parkingRepository;
+      if (repository is ApiParkingRepository) {
+        final revision = ++_availabilityRevision;
+        final reporter = await _getReporterId(preferences);
+        final reports = await repository.submitAvailability(report, reporter);
+        if (!mounted) return false;
+        if (revision == _availabilityRevision) _applySharedReports(reports);
+      } else {
+        await LocalOccupancyReportRepository(preferences).saveReport(report);
+        if (!mounted) return false;
+        setState(
+          () => _occupancyReports = {..._occupancyReports, lot.id: report},
+        );
+      }
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
@@ -250,17 +321,22 @@ class _AppShellState extends State<AppShell> {
   void _openParkingDetails(ParkingLot lot) {
     Navigator.of(context).push(
       _smoothRoute(
-        ParkingDetailsScreen(
-          lot: lot,
-          repository: widget.parkingRepository,
-          initiallySaved: _savedLotIds.contains(lot.id),
-          onToggleSaved: _preferences == null ? null : _toggleSaved,
-          onOpenMapDirections: _openMapDirections,
-          selectedPermits: _selectedPermits,
-          occupancyReport: _occupancyReports[lot.id],
-          onReportAvailability: _preferences == null
-              ? null
-              : _submitOccupancyReport,
+        ValueListenableBuilder(
+          valueListenable: _sharedReports,
+          builder: (context, reports, _) => ParkingDetailsScreen(
+            lot: lot,
+            repository: widget.parkingRepository,
+            initiallySaved: _savedLotIds.contains(lot.id),
+            onToggleSaved: _preferences == null ? null : _toggleSaved,
+            onOpenMapDirections: _openMapDirections,
+            selectedPermits: _selectedPermits,
+            occupancyReport: widget.parkingRepository is ApiParkingRepository
+                ? reports[lot.id]
+                : _occupancyReports[lot.id],
+            onReportAvailability: _preferences == null
+                ? null
+                : _submitOccupancyReport,
+          ),
         ),
       ),
     );
@@ -330,6 +406,8 @@ class _AppShellState extends State<AppShell> {
 
   @override
   void dispose() {
+    _availabilityTimer?.cancel();
+    _sharedReports.dispose();
     _unbindDataStatus();
     _pageController.dispose();
     super.dispose();

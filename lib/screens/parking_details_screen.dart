@@ -9,6 +9,7 @@ import '../models/parking_lot.dart';
 import '../models/parking_permit.dart';
 import '../models/parking_availability.dart';
 import '../repositories/parking_repository.dart';
+import '../repositories/api_parking_repository.dart';
 import 'parking_lot_layout_screen.dart';
 import '../services/directions_service.dart';
 import '../theme/app_theme.dart';
@@ -211,6 +212,7 @@ class _ParkingDetailsScreenState extends State<ParkingDetailsScreen> {
       final succeeded = await callback(widget.lot, status);
       if (!mounted) return;
       if (succeeded) {
+        if (widget.repository is ApiParkingRepository) return;
         setState(() {
           _occupancyReport = OccupancyReport(
             lotId: widget.lot.id,
