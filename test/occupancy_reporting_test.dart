@@ -10,6 +10,8 @@ import 'package:geauxpark/screens/permit_preferences_screen.dart';
 import 'package:geauxpark/widgets/availability_indicator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'helpers/select_map_lot.dart';
+
 class _FailingReportRepository extends LocalOccupancyReportRepository {
   const _FailingReportRepository(super.preferences);
 
@@ -188,6 +190,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Map'));
     await tester.pumpAndSettle();
+    await selectMapLot(tester, 'Union Square Garage');
 
     await tester.tap(find.byKey(const ValueKey('map-report-availability')));
     await tester.pumpAndSettle();
@@ -229,6 +232,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Map'));
     await tester.pumpAndSettle();
+    await selectMapLot(tester, 'Union Square Garage');
 
     final marker = tester.widget<Container>(
       find.byKey(const ValueKey('parking-marker-density-union-square-garage')),

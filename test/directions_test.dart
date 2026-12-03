@@ -10,6 +10,8 @@ import 'package:geauxpark/repositories/bundled_parking_repository.dart';
 import 'package:geauxpark/services/directions_service.dart';
 import 'package:latlong2/latlong.dart' show LatLng;
 
+import 'helpers/select_map_lot.dart';
+
 class _FakeDirections extends DirectionsService {
   LatLng origin = const LatLng(30.42, -91.18);
   Object? locationError;
@@ -201,6 +203,7 @@ void main() {
       ),
     );
     await pumpMap(tester);
+    await selectMapLot(tester, 'Union Square Garage');
   }
 
   testWidgets(

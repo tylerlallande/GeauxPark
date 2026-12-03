@@ -8,6 +8,25 @@ import 'package:geauxpark/screens/home_screen.dart';
 import 'package:geauxpark/widgets/parking_lot_card.dart';
 
 void main() {
+  test('destination tags match in bundled and API catalogs', () {
+    final bernie = sampleParkingLots.singleWhere(
+      (lot) => lot.id == 'bernie-moore-104',
+    );
+    expect(bernie.tags, contains(ParkingTag.sports));
+    expect(bernie.tags, isNot(contains(ParkingTag.event)));
+    final urec = sampleParkingLots.singleWhere((lot) => lot.id == 'urec-north');
+    expect(urec.tags, contains(ParkingTag.recreation));
+    final apiLot = ParkingLot.fromJson({
+      'id': 'bernie-moore-104',
+      'name': 'Updated name',
+      'extraTags': ['recreation'],
+    });
+    expect(
+      apiLot.tags,
+      containsAll([ParkingTag.sports, ParkingTag.recreation]),
+    );
+  });
+
   testWidgets('Available now follows reports and updates while active', (
     tester,
   ) async {
@@ -168,6 +187,29 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('Sports and Recreation tags filter and search lots', (
+    tester,
+  ) async {
+    await showHome(tester);
+    await toggle(tester, 'lot-type-sports');
+    expect(
+      find.text(
+        '${sampleParkingLots.where((lot) => lot.tags.contains(ParkingTag.sports)).length} results',
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Clear'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(SearchBar), 'recreation');
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        '${sampleParkingLots.where((lot) => lot.tags.contains(ParkingTag.recreation)).length} results',
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('lot types combine with quick filters and show an empty state', (
     tester,
   ) async {
@@ -206,7 +248,7 @@ void main() {
     expect(find.text('No parking found'), findsOneWidget);
     await tester.tap(find.text('Clear'));
     await tester.pumpAndSettle();
-    expect(find.text('18 results'), findsOneWidget);
+    expect(find.text('${sampleParkingLots.length} results'), findsOneWidget);
   });
 
   testWidgets(
@@ -215,7 +257,12 @@ void main() {
       await showHome(tester);
       await toggle(tester, 'lot-type-visitor');
       await toggle(tester, 'lot-type-commuter');
-      expect(find.text('11 results'), findsOneWidget);
+      expect(
+        find.text(
+          '${sampleParkingLots.where((lot) => lot.tags.contains(ParkingTag.visitor) || lot.tags.contains(ParkingTag.commuter)).length} results',
+        ),
+        findsOneWidget,
+      );
       await tester.enterText(find.byType(SearchBar), 'Bernie');
       await tester.pumpAndSettle();
       expect(find.text('1 results'), findsOneWidget);
@@ -225,7 +272,7 @@ void main() {
         tester.widget<SearchBar>(find.byType(SearchBar)).controller!.text,
         isEmpty,
       );
-      expect(find.text('18 results'), findsOneWidget);
+      expect(find.text('${sampleParkingLots.length} results'), findsOneWidget);
       await tester.enterText(find.byType(SearchBar), 'Garage');
       await tester.pumpAndSettle();
       // Nicholson Gateway is matched through its Garage tag.
@@ -238,11 +285,16 @@ void main() {
     (tester) async {
       await showHome(tester);
       await toggle(tester, 'lot-type-commuter');
-      expect(find.text('4 results'), findsOneWidget);
+      expect(
+        find.text(
+          '${sampleParkingLots.where((lot) => lot.tags.contains(ParkingTag.commuter)).length} results',
+        ),
+        findsOneWidget,
+      );
       await toggle(tester, 'quick-filter-available');
       expect(find.text('0 results'), findsOneWidget);
       await toggle(tester, 'quick-filter-all');
-      expect(find.text('18 results'), findsOneWidget);
+      expect(find.text('${sampleParkingLots.length} results'), findsOneWidget);
     },
   );
 

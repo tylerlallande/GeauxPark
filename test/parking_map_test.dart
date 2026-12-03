@@ -17,6 +17,8 @@ import 'package:geauxpark/services/road_routing_service.dart';
 import 'package:geauxpark/services/directions_service.dart';
 import 'package:latlong2/latlong.dart';
 
+import 'helpers/select_map_lot.dart';
+
 class _PendingRoadRouting extends RoadRoutingService {
   final result = Completer<RoadRoute>();
 
@@ -48,6 +50,76 @@ class _PendingLocation extends DirectionsService {
 }
 
 void main() {
+  testWidgets(
+    'map starts unselected and supports deselection and hidden pins',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ParkingMapScreen(
+              lots: sampleParkingLots,
+              savedLotIds: const {},
+              selectedPermits: const {},
+              onLotSelected: (_) {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('map-get-directions')), findsNothing);
+      await selectMapLot(tester, 'Union Square Garage');
+      expect(find.byKey(const ValueKey('map-get-directions')), findsOneWidget);
+      await selectMapLot(tester, 'Union Square Garage');
+      expect(find.byKey(const ValueKey('map-get-directions')), findsNothing);
+      await selectMapLot(tester, 'Union Square Garage');
+      await tester.tap(find.byTooltip('Deselect parking lot'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('map-get-directions')), findsNothing);
+      await selectMapLot(tester, 'Union Square Garage');
+      await tester.tap(find.byTooltip('Hide parking lots'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<MarkerLayer>(find.byType(MarkerLayer).first).markers,
+        isEmpty,
+      );
+      expect(find.byKey(const ValueKey('map-get-directions')), findsNothing);
+      await tester.tap(find.byTooltip('Show parking lots'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<MarkerLayer>(find.byType(MarkerLayer).first).markers,
+        hasLength(sampleParkingLots.length),
+      );
+      expect(find.byKey(const ValueKey('map-get-directions')), findsNothing);
+    },
+  );
+
+  test('multi-category source records preserve all listed permits', () {
+    final tennis = sampleParkingLots.singleWhere(
+      (lot) => lot.id == 'lsu-917306',
+    );
+    expect(
+      tennis.permitTypes,
+      containsAll([
+        ParkingPermit.commuter,
+        ParkingPermit.greekResident,
+        ParkingPermit.lawSchool,
+      ]),
+    );
+    final source = campusParkingLocations.singleWhere(
+      (lot) => lot.id == tennis.id,
+    );
+    expect(
+      [source.sourceLocationId, ...source.additionalSourceLocationIds],
+      [917306, 917307, 917308],
+    );
+    expect(
+      sampleParkingLots.where(
+        (lot) => lot.name == 'Tiger Tennis Complex All Zone',
+      ),
+      hasLength(1),
+    );
+  });
+
   testWidgets(
     'catalog refresh updates the selected lot without changing its ID',
     (tester) async {
@@ -81,6 +153,7 @@ void main() {
       );
       await tester.pumpWidget(screen([original, sampleParkingLots[1]]));
       await tester.pumpAndSettle();
+      await selectMapLot(tester, original.name);
       expect(find.text(original.name), findsOneWidget);
       await tester.pumpWidget(screen([sampleParkingLots[1], updated]));
       await tester.pumpAndSettle();
@@ -128,7 +201,10 @@ void main() {
       final gateway = find.byWidgetPredicate(
         (widget) =>
             widget is Semantics &&
-            (widget.properties.label?.contains('Nicholson Gateway') ?? false),
+            (widget.properties.label?.startsWith(
+                  'Nicholson Gateway. Availability:',
+                ) ??
+                false),
       );
       Focus.of(tester.element(gateway)).requestFocus();
       await tester.pump();
@@ -177,7 +253,10 @@ void main() {
     final gatewaySemantics = find.byWidgetPredicate(
       (widget) =>
           widget is Semantics &&
-          (widget.properties.label?.contains('Nicholson Gateway') ?? false),
+          (widget.properties.label?.startsWith(
+                'Nicholson Gateway. Availability:',
+              ) ??
+              false),
       description: 'Nicholson Gateway marker semantics',
     );
     expect(gatewaySemantics, findsOneWidget);
@@ -358,9 +437,9 @@ void main() {
   });
 
   test('imported lots have unique IDs and do not invent live data', () {
-    expect(campusParkingLocations.length, 15);
-    expect(sampleParkingLots.length, 18);
-    expect(sampleParkingLots.map((lot) => lot.id).toSet().length, 18);
+    expect(campusParkingLocations.length, 77);
+    expect(sampleParkingLots.length, 80);
+    expect(sampleParkingLots.map((lot) => lot.id).toSet().length, 80);
     for (final location in campusParkingLocations) {
       final lot = sampleParkingLots.singleWhere((lot) => lot.id == location.id);
       expect(lot.spacesAvailable, isNull);

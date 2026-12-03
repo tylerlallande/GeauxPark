@@ -80,7 +80,13 @@
     "description": "The Welcome Center provides visitor parking passes, parking help, campus maps, and directions.",
     "hours": "Metered parking: weekdays, 7:00 AM–8:00 PM. Campus parking and driving restrictions: weekdays, 7:00 AM–4:30 PM.",
     "eventRestrictions": "$1.50 per hour. Temporary permits are $10 per day for eligible Zone 1, Zone 3, and All Zone lots. Always follow posted signs.",
-    "amenities": ["Visitor parking passes", "Guest and conference parking arrangements", "Reserved VIP parking assistance", "Campus maps and directions", "Up to five courtesy permit days for eligible students and employees"],
+    "amenities": [
+      "Visitor parking passes",
+      "Guest and conference parking arrangements",
+      "Reserved VIP parking assistance",
+      "Campus maps and directions",
+      "Up to five courtesy permit days for eligible students and employees"
+    ],
     "latitude": 30.416122,
     "longitude": -91.176949,
     "sourceUrl": "https://map.concept3d.com/?id=743#!m/344811",
@@ -367,5 +373,1280 @@
     "sourceVerifiedAt": "2026-11-03",
     "distanceMiles": 0.44600589892136805,
     "distanceReference": "Union"
+  },
+  {
+    "id": "lsu-344812",
+    "name": "West Stadium Drive Visitor Parking",
+    "address": "Visitor Parking (Pay To Park Locations) parking · LSU campus",
+    "distanceMiles": 0.4803045250520816,
+    "distanceReference": "Union",
+    "priceLabel": "Pay to park; check posted rates",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "visitor"
+    ],
+    "extraTags": [
+      "sports"
+    ],
+    "gameDay": false,
+    "description": "West Stadium Drive Visitor Parking is listed by LSU as Visitor Parking (Pay To Park Locations) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.412539,
+    "longitude": -91.185257
+  },
+  {
+    "id": "lsu-352604",
+    "name": "Fraternity Circle",
+    "address": "Greek Residential (Zone 2) parking · LSU campus",
+    "distanceMiles": 0.3814334220148187,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "greek-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Fraternity Circle is listed by LSU as Greek Residential (Zone 2) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.416578,
+    "longitude": -91.172592
+  },
+  {
+    "id": "lsu-352605",
+    "name": "West Lake Shore North (Lot 513)",
+    "address": "Greek Residential (Zone 2) parking · LSU campus",
+    "distanceMiles": 0.47598044919169447,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "greek-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "West Lake Shore North (Lot 513) is listed by LSU as Greek Residential (Zone 2) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.415699,
+    "longitude": -91.169983
+  },
+  {
+    "id": "lsu-352643",
+    "name": "Greek Row Central Lot",
+    "address": "Greek Residential (Zone 2) parking · LSU campus",
+    "distanceMiles": 0.563770082023157,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "greek-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Greek Row Central Lot is listed by LSU as Greek Residential (Zone 2) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.410587,
+    "longitude": -91.168076
+  },
+  {
+    "id": "lsu-352664",
+    "name": "Law Center East Lot",
+    "address": "Law (Zone 4) parking · LSU campus",
+    "distanceMiles": 0.24805625306111934,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "law-school"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Law Center East Lot is listed by LSU as Law (Zone 4) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.415167,
+    "longitude": -91.174126
+  },
+  {
+    "id": "lsu-352667",
+    "name": "Law Center Lot",
+    "address": "Law (Zone 4) parking · LSU campus",
+    "distanceMiles": 0.21575954562948144,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "law-school"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Law Center Lot is listed by LSU as Law (Zone 4) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.41515,
+    "longitude": -91.174889
+  },
+  {
+    "id": "lsu-359710",
+    "name": "Touchdown Village West Lot (TDV1)",
+    "address": "Commuter (Zone 1) parking · LSU campus",
+    "distanceMiles": 0.5161676235489593,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "commuter"
+    ],
+    "extraTags": [
+      "sports"
+    ],
+    "gameDay": false,
+    "description": "Touchdown Village West Lot (TDV1) is listed by LSU as Commuter (Zone 1) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.40579,
+    "longitude": -91.180359
+  },
+  {
+    "id": "lsu-359711",
+    "name": "Touchdown Village West Lot (TDV1)",
+    "address": "Commuter (Zone 1) parking · LSU campus",
+    "distanceMiles": 0.5097548347976251,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "commuter"
+    ],
+    "extraTags": [
+      "sports"
+    ],
+    "gameDay": false,
+    "description": "Touchdown Village West Lot (TDV1) is listed by LSU as Commuter (Zone 1) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.405489,
+    "longitude": -91.178741
+  },
+  {
+    "id": "lsu-359714",
+    "name": "South Stadium West Lot (401)",
+    "address": "Commuter (Zone 1) parking · LSU campus",
+    "distanceMiles": 0.5285687191955636,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "commuter"
+    ],
+    "extraTags": [
+      "sports"
+    ],
+    "gameDay": false,
+    "description": "South Stadium West Lot (401) is listed by LSU as Commuter (Zone 1) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.410347,
+    "longitude": -91.185623
+  },
+  {
+    "id": "lsu-359715",
+    "name": "South Stadium Lot (401)",
+    "address": "Commuter (Zone 1) parking · LSU campus",
+    "distanceMiles": 0.4574556716536457,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "commuter"
+    ],
+    "extraTags": [
+      "sports"
+    ],
+    "gameDay": false,
+    "description": "South Stadium Lot (401) is listed by LSU as Commuter (Zone 1) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.410234,
+    "longitude": -91.184303
+  },
+  {
+    "id": "lsu-359716",
+    "name": "ECE West Lot (400)",
+    "address": "Commuter (Zone 1) parking · LSU campus",
+    "distanceMiles": 0.5339687513280899,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "commuter"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "ECE West Lot (400) is listed by LSU as Commuter (Zone 1) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.409283,
+    "longitude": -91.185211
+  },
+  {
+    "id": "lsu-399230",
+    "name": "Greek Row South Lot",
+    "address": "Greek Residential (Zone 2) parking · LSU campus",
+    "distanceMiles": 0.5921017421030166,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "greek-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Greek Row South Lot is listed by LSU as Greek Residential (Zone 2) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.410105,
+    "longitude": -91.167747
+  },
+  {
+    "id": "lsu-599002",
+    "name": "Natatorium Lot",
+    "address": "Commuter (Zone 1) parking · LSU campus",
+    "distanceMiles": 0.6052076786209338,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "commuter"
+    ],
+    "extraTags": [
+      "sports",
+      "recreation"
+    ],
+    "gameDay": false,
+    "description": "Natatorium Lot is listed by LSU as Commuter (Zone 1) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.417601,
+    "longitude": -91.185654
+  },
+  {
+    "id": "lsu-600644",
+    "name": "Law Center - Street Lot",
+    "address": "Law (Zone 4) parking · LSU campus",
+    "distanceMiles": 0.14533148825262446,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "law-school"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Law Center - Street Lot is listed by LSU as Law (Zone 4) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.413645,
+    "longitude": -91.174995
+  },
+  {
+    "id": "lsu-601218",
+    "name": "Aster Street West Lot (Mixed Use)",
+    "address": "Commuter (Zone 1) parking · LSU campus",
+    "distanceMiles": 0.6406114563511683,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "commuter"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Aster Street West Lot (Mixed Use) is listed by LSU as Commuter (Zone 1) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.420019,
+    "longitude": -91.183868
+  },
+  {
+    "id": "lsu-601219",
+    "name": "Parker Coliseum Lot (Mixed Use)",
+    "address": "Commuter (Zone 1) / East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.3379569408547287,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "commuter",
+      "east-campus-resident"
+    ],
+    "extraTags": [
+      "sports"
+    ],
+    "gameDay": false,
+    "description": "Parker Coliseum Lot (Mixed Use) is listed by LSU as Commuter (Zone 1) / East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.408142,
+    "longitude": -91.175285
+  },
+  {
+    "id": "lsu-770670",
+    "name": "Nicholson Gateway Apartments Residential Parking Zone",
+    "address": "Resident (NGW) parking · LSU campus",
+    "distanceMiles": 0.7309069333352691,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "nicholson-gateway-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Nicholson Gateway Apartments Residential Parking Zone is listed by LSU as Resident (NGW) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.416361,
+    "longitude": -91.188728
+  },
+  {
+    "id": "lsu-770671",
+    "name": "Nicholson Gateway Apartments Residential Parking Zone",
+    "address": "Resident (NGW) parking · LSU campus",
+    "distanceMiles": 0.6767922947422806,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "nicholson-gateway-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Nicholson Gateway Apartments Residential Parking Zone is listed by LSU as Resident (NGW) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.41445,
+    "longitude": -91.188385
+  },
+  {
+    "id": "lsu-782161",
+    "name": "East Parker Blvd. Lot",
+    "address": "Commuter (Zone 1) parking · LSU campus",
+    "distanceMiles": 0.5188533683536879,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "commuter"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "East Parker Blvd. Lot is listed by LSU as Commuter (Zone 1) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.406229,
+    "longitude": -91.172874
+  },
+  {
+    "id": "lsu-809138",
+    "name": "West Parker Lot",
+    "address": "Commuter (Zone 1) parking · LSU campus",
+    "distanceMiles": 0.5902350269007265,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "commuter"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "West Parker Lot is listed by LSU as Commuter (Zone 1) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.404491,
+    "longitude": -91.174652
+  },
+  {
+    "id": "lsu-905317",
+    "name": "Fraternity Lane North (Lot 500c)",
+    "address": "Greek Residential (Zone 2) parking · LSU campus",
+    "distanceMiles": 0.3192829728218076,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "greek-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Fraternity Lane North (Lot 500c) is listed by LSU as Greek Residential (Zone 2) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.416775,
+    "longitude": -91.174576
+  },
+  {
+    "id": "lsu-905319",
+    "name": "Fraternity Lane North (Lot 500c)",
+    "address": "Greek Residential (Zone 2) parking · LSU campus",
+    "distanceMiles": 0.2958136367993799,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "greek-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Fraternity Lane North (Lot 500c) is listed by LSU as Greek Residential (Zone 2) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.416351,
+    "longitude": -91.174522
+  },
+  {
+    "id": "lsu-905320",
+    "name": "Fraternity Lane",
+    "address": "Greek Residential (Zone 2) parking · LSU campus",
+    "distanceMiles": 0.29241297745377476,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "greek-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Fraternity Lane is listed by LSU as Greek Residential (Zone 2) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.415876,
+    "longitude": -91.173897
+  },
+  {
+    "id": "lsu-917299",
+    "name": "Tiger Band Hall East Lot",
+    "address": "Greek Residential (Zone 2) / Law (Zone 4) parking · LSU campus",
+    "distanceMiles": 0.5262664039642492,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "greek-resident",
+      "law-school"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Tiger Band Hall East Lot is listed by LSU as Greek Residential (Zone 2) / Law (Zone 4) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.420282,
+    "longitude": -91.178482
+  },
+  {
+    "id": "lsu-917306",
+    "name": "Tiger Tennis Complex All Zone",
+    "address": "Commuter (Zone 1) / Greek Residential (Zone 2) / Law (Zone 4) parking · LSU campus",
+    "distanceMiles": 0.8898657141435307,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "commuter",
+      "greek-resident",
+      "law-school"
+    ],
+    "extraTags": [
+      "sports"
+    ],
+    "gameDay": false,
+    "description": "Tiger Tennis Complex All Zone is listed by LSU as Commuter (Zone 1) / Greek Residential (Zone 2) / Law (Zone 4) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.405064,
+    "longitude": -91.189186
+  },
+  {
+    "id": "lsu-931777",
+    "name": "Broussard Lot",
+    "address": "West Campus Residents parking · LSU campus",
+    "distanceMiles": 0.46673055742652386,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "west-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Broussard Lot is listed by LSU as West Campus Residents parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.417421,
+    "longitude": -91.182854
+  },
+  {
+    "id": "lsu-931778",
+    "name": "Broussard Lot",
+    "address": "West Campus Residents parking · LSU campus",
+    "distanceMiles": 0.5081813204025828,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "west-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Broussard Lot is listed by LSU as West Campus Residents parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.417444,
+    "longitude": -91.183762
+  },
+  {
+    "id": "lsu-931779",
+    "name": "Alaska Street Gravel Lot",
+    "address": "West Campus Residents parking · LSU campus",
+    "distanceMiles": 0.5350549507567898,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "west-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Alaska Street Gravel Lot is listed by LSU as West Campus Residents parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.41717,
+    "longitude": -91.18457
+  },
+  {
+    "id": "lsu-931780",
+    "name": "WCA West Lot",
+    "address": "West Campus Residents parking · LSU campus",
+    "distanceMiles": 0.5610385035789073,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "west-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "WCA West Lot is listed by LSU as West Campus Residents parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.418701,
+    "longitude": -91.183601
+  },
+  {
+    "id": "lsu-931781",
+    "name": "Aster Street East Lot",
+    "address": "West Campus Residents parking · LSU campus",
+    "distanceMiles": 0.5502327175286746,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "west-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Aster Street East Lot is listed by LSU as West Campus Residents parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.42009,
+    "longitude": -91.180771
+  },
+  {
+    "id": "lsu-931787",
+    "name": "WCA North Lot",
+    "address": "West Campus Residents parking · LSU campus",
+    "distanceMiles": 0.5619057950763865,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "west-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "WCA North Lot is listed by LSU as West Campus Residents parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.419493,
+    "longitude": -91.182465
+  },
+  {
+    "id": "lsu-931788",
+    "name": "Spruce Hall Residential Lot",
+    "address": "West Campus Residents parking · LSU campus",
+    "distanceMiles": 0.5053669739131392,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "west-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Spruce Hall Residential Lot is listed by LSU as West Campus Residents parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.418772,
+    "longitude": -91.182007
+  },
+  {
+    "id": "lsu-931789",
+    "name": "Spruce Hall Parking Lot - Residential",
+    "address": "West Campus Residents parking · LSU campus",
+    "distanceMiles": 0.4807826944408146,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "west-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Spruce Hall Parking Lot - Residential is listed by LSU as West Campus Residents parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.418976,
+    "longitude": -91.180794
+  },
+  {
+    "id": "lsu-931790",
+    "name": "Spruce Hall Parking Lot - Residential",
+    "address": "West Campus Residents parking · LSU campus",
+    "distanceMiles": 0.5151839526366305,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "west-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Spruce Hall Parking Lot - Residential is listed by LSU as West Campus Residents parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.419569,
+    "longitude": -91.180687
+  },
+  {
+    "id": "lsu-931791",
+    "name": "Tiger Band Hall West Lot",
+    "address": "West Campus Residents parking · LSU campus",
+    "distanceMiles": 0.53821464558042,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "west-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Tiger Band Hall West Lot is listed by LSU as West Campus Residents parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.420219,
+    "longitude": -91.179749
+  },
+  {
+    "id": "lsu-931803",
+    "name": "Acadian Lot",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.19084702956449243,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Acadian Lot is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.410448,
+    "longitude": -91.175423
+  },
+  {
+    "id": "lsu-931804",
+    "name": "Blake Hall Lot",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.22120130857736645,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Blake Hall Lot is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.409807,
+    "longitude": -91.175728
+  },
+  {
+    "id": "lsu-931805",
+    "name": "Blake Hall Lot",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.22778390559495287,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Blake Hall Lot is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.409952,
+    "longitude": -91.175171
+  },
+  {
+    "id": "lsu-931806",
+    "name": "Blake Hall Lot",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.24444698683842525,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Blake Hall Lot is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.410166,
+    "longitude": -91.174393
+  },
+  {
+    "id": "lsu-931808",
+    "name": "South Campus Bridge/E Campus",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.22692146245259065,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "South Campus Bridge/E Campus is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.411518,
+    "longitude": -91.173668
+  },
+  {
+    "id": "lsu-931809",
+    "name": "East Campus West Lot",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.2239865949985813,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "East Campus West Lot is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.412106,
+    "longitude": -91.173515
+  },
+  {
+    "id": "lsu-931810",
+    "name": "East Campus Drive Lot",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.2250467580464229,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "East Campus Drive Lot is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.412537,
+    "longitude": -91.173431
+  },
+  {
+    "id": "lsu-931812",
+    "name": "Campus Lake Main (Lot 508)",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.3697435677079038,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Campus Lake Main (Lot 508) is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.410257,
+    "longitude": -91.171707
+  },
+  {
+    "id": "lsu-931813",
+    "name": "Corporation Canal South (Lot 518B)",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.4382583259608253,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Corporation Canal South (Lot 518B) is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.410231,
+    "longitude": -91.170448
+  },
+  {
+    "id": "lsu-931814",
+    "name": "Hill Farm Lot",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.36830310885192763,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Hill Farm Lot is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.41288,
+    "longitude": -91.171021
+  },
+  {
+    "id": "lsu-931815",
+    "name": "East Campus East Lot",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.3098745988953664,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "East Campus East Lot is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.412542,
+    "longitude": -91.172005
+  },
+  {
+    "id": "lsu-931816",
+    "name": "East Campus Apartments Lot",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.2560329166088213,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "East Campus Apartments Lot is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.413416,
+    "longitude": -91.172974
+  },
+  {
+    "id": "lsu-931817",
+    "name": "East Campus Apartments lot",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.27448566030412597,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "East Campus Apartments lot is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.411713,
+    "longitude": -91.172752
+  },
+  {
+    "id": "lsu-931818",
+    "name": "South Stadium East Lot",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.4048393940993846,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [
+      "sports"
+    ],
+    "gameDay": false,
+    "description": "South Stadium East Lot is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.408072,
+    "longitude": -91.173103
+  },
+  {
+    "id": "lsu-931822",
+    "name": "East Campus West Lot",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.2146217405211576,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "East Campus West Lot is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.413046,
+    "longitude": -91.173615
+  },
+  {
+    "id": "lsu-931823",
+    "name": "South Campus E Campus/Highland",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.1476198743356149,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "South Campus E Campus/Highland is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.411642,
+    "longitude": -91.175079
+  },
+  {
+    "id": "lsu-931824",
+    "name": "South Stadium E Parker/Highland",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.35193689933109223,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [
+      "sports"
+    ],
+    "gameDay": false,
+    "description": "South Stadium E Parker/Highland is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.408724,
+    "longitude": -91.173576
+  },
+  {
+    "id": "lsu-931825",
+    "name": "South Stadium E Parker/Highlan",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.4616373336739631,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [
+      "sports"
+    ],
+    "gameDay": false,
+    "description": "South Stadium E Parker/Highlan is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.407995,
+    "longitude": -91.171753
+  },
+  {
+    "id": "lsu-931826",
+    "name": "South Stadium E Parker/Highland",
+    "address": "East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.39645686856938744,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "east-campus-resident"
+    ],
+    "extraTags": [
+      "sports"
+    ],
+    "gameDay": false,
+    "description": "South Stadium E Parker/Highland is listed by LSU as East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.408358,
+    "longitude": -91.172913
+  },
+  {
+    "id": "lsu-1055482",
+    "name": "Fraternity Lane (Lot 500a)",
+    "address": "Greek Residential (Zone 2) parking · LSU campus",
+    "distanceMiles": 0.301027420816001,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "greek-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Fraternity Lane (Lot 500a) is listed by LSU as Greek Residential (Zone 2) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.416424,
+    "longitude": -91.174492
+  },
+  {
+    "id": "lsu-1057867",
+    "name": "Greek Row West (Lot 520)",
+    "address": "Greek Residential (Zone 2) / East Campus Resident parking · LSU campus",
+    "distanceMiles": 0.4779394204047159,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "greek-resident",
+      "east-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Greek Row West (Lot 520) is listed by LSU as Greek Residential (Zone 2) / East Campus Resident parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.409533,
+    "longitude": -91.170097
+  },
+  {
+    "id": "lsu-1057869",
+    "name": "Tiger Band North (Lot 216)",
+    "address": "West Campus Residents parking · LSU campus",
+    "distanceMiles": 0.6211133836433317,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "west-campus-resident"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Tiger Band North (Lot 216) is listed by LSU as West Campus Residents parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.421539,
+    "longitude": -91.179367
+  },
+  {
+    "id": "lsu-1058799",
+    "name": "Beach Volleyball Visitor Parking",
+    "address": "Visitor Parking (Pay To Park Locations) parking · LSU campus",
+    "distanceMiles": 0.4964909864255654,
+    "distanceReference": "Union",
+    "priceLabel": "Pay to park; check posted rates",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "visitor"
+    ],
+    "extraTags": [
+      "sports"
+    ],
+    "gameDay": false,
+    "description": "Beach Volleyball Visitor Parking is listed by LSU as Visitor Parking (Pay To Park Locations) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.416147,
+    "longitude": -91.18454
+  },
+  {
+    "id": "lsu-1058800",
+    "name": "Natatorium Visitor Lot",
+    "address": "Visitor Parking (Pay To Park Locations) parking · LSU campus",
+    "distanceMiles": 0.6018831875854969,
+    "distanceReference": "Union",
+    "priceLabel": "Pay to park; check posted rates",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "visitor"
+    ],
+    "extraTags": [
+      "sports",
+      "recreation"
+    ],
+    "gameDay": false,
+    "description": "Natatorium Visitor Lot is listed by LSU as Visitor Parking (Pay To Park Locations) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.415636,
+    "longitude": -91.186729
+  },
+  {
+    "id": "lsu-1076285",
+    "name": "South Quad South Lot",
+    "address": "Commuter (Zone 1) parking · LSU campus",
+    "distanceMiles": 0.6344194338082259,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "commuter"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "South Quad South Lot is listed by LSU as Commuter (Zone 1) parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.40502,
+    "longitude": -91.182953
+  },
+  {
+    "id": "lsu-1279392",
+    "name": "Skip Bertman West (Lot 407)",
+    "address": "Park & Geaux parking · LSU campus",
+    "distanceMiles": 0.9719107177889661,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "park-and-geaux"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Skip Bertman West (Lot 407) is listed by LSU as Park & Geaux parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.411279018473,
+    "longitude": -91.19342176885009
+  },
+  {
+    "id": "lsu-1279393",
+    "name": "Skip Bertman South (Lot 413)",
+    "address": "Park & Geaux parking · LSU campus",
+    "distanceMiles": 1.083366811189865,
+    "distanceReference": "Union",
+    "priceLabel": "Permit required",
+    "spacesAvailable": null,
+    "isAccessible": null,
+    "permitTypes": [
+      "park-and-geaux"
+    ],
+    "extraTags": [],
+    "gameDay": false,
+    "description": "Skip Bertman South (Lot 413) is listed by LSU as Park & Geaux parking.",
+    "eventRestrictions": "Check posted signs and LSU event notices before parking.",
+    "amenities": [],
+    "latitude": 30.41069262933372,
+    "longitude": -91.19522454662123
   }
 ]

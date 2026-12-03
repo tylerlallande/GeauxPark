@@ -11,6 +11,11 @@ enum ParkingTag {
   law('Law'),
   parkAndGeaux('Park & Geaux'),
   garage('Garage'),
+  sports('Sports'),
+  recreation('Recreation'),
+  transit('Transit'),
+  academic('Academic'),
+  parkingHelp('Parking help'),
   event('Event');
 
   const ParkingTag(this.label);
@@ -108,6 +113,14 @@ class ParkingLot {
 
   Set<ParkingTag> get tags => {
     ...extraTags,
+    if (_sportsLotIds.contains(id)) ParkingTag.sports,
+    if (id == 'urec-north' || id == 'natatorium-105') ParkingTag.recreation,
+    if (permitTypes.contains(ParkingPermit.parkAndGeaux)) ParkingTag.transit,
+    if (permitTypes.contains(ParkingPermit.lawSchool) ||
+        id == 'south-quad-west-403' ||
+        id == 'lsu-1076285')
+      ParkingTag.academic,
+    if (id == 'welcome-center') ParkingTag.parkingHelp,
     if (permitTypes.contains(ParkingPermit.visitor)) ParkingTag.visitor,
     if (permitTypes.contains(ParkingPermit.commuter)) ParkingTag.commuter,
     if (permitTypes.any(
@@ -124,6 +137,17 @@ class ParkingLot {
     if (permitTypes.contains(ParkingPermit.parkAndGeaux))
       ParkingTag.parkAndGeaux,
     if (permitTypes.contains(ParkingPermit.event)) ParkingTag.event,
+  };
+
+  // Destination tags describe nearby facilities, not event parking permission.
+  // Stable IDs keep bundled and API catalogs consistent despite name changes.
+  static const _sportsLotIds = {
+    'west-stadium-lot',
+    'south-stadium-visitor',
+    'parker-coliseum-visitor',
+    'bernie-moore-104',
+    'natatorium-105',
+    'park-geaux-tiger-park-east',
   };
 
   bool get isAvailable => (spacesAvailable ?? 0) > 0;

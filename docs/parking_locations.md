@@ -18,7 +18,7 @@ complex's center. These are map locations, not surveyed entrance coordinates.
 
 ## Additional campus lots
 
-`lib/data/campus_parking_locations.dart` adds 15 parking entries from LSU's
+`lib/data/campus_parking_locations.dart` adds 77 parking entries from LSU's
 Parking & Transportation map categories. It is shared by the app's lot list,
 marker locations, and offline reference details. Each entry retains its official map location
 ID; open `https://map.concept3d.com/?id=743#!m/LOCATION_ID` to view the source.
@@ -53,3 +53,22 @@ source's primary category, not a complete authorization policy for every permit.
 No bundled lot claims live availability. Visitor lots use the published metered
 rate and enforcement window; current availability comes from the production
 service or recent user reports.
+
+## December 2 catalog expansion
+
+The catalog now contains 80 entries: the original 18 plus 62 additions from the
+previously saved public LSU map export (November 2026 snapshot). This is not a
+claim of a complete, current live LSU inventory; faculty/staff, accessibility,
+and event overlays were outside the 69-record missing-list audit.
+
+All 69 audited source records are accounted for: 68 records map to 62 new
+entries and source 770672 is the existing Nicholson Gateway Garage (759345).
+The 62 entries and their source IDs/categories are recorded in
+`parking_import_audit.csv`. Exact-name records with coordinate anchors within
+approximately 20 meters were merged; spatially distinct sections remain separate.
+Where merged records list multiple categories, all those primary permit types
+are retained. Map categories are not a complete permit-authorization matrix.
+
+New visitor entries say "Pay to park; check posted rates" rather than inventing
+prices. Imported availability and accessibility remain unknown. Sports and
+Recreation tags describe nearby destinations, not event parking permission.

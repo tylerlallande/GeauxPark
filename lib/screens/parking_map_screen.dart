@@ -67,13 +67,24 @@ class _ParkingMapScreenState extends State<ParkingMapScreen> {
   String? _routeError;
   int _routeRequestId = 0;
 
-  late ParkingLot _selectedLot;
+  ParkingLot? _selectedLot;
+  bool _showLots = true;
   Set<ParkingTag> _selectedTags = {};
 
   void _selectLot(ParkingLot lot) {
-    if (lot.id == _selectedLot.id) return;
     setState(() {
-      _selectedLot = lot;
+      _selectedLot = lot.id == _selectedLot?.id ? null : lot;
+      _routeRequestId++;
+      _showRoute = false;
+      _roadRoute = null;
+      _routeError = null;
+      _isGettingDirections = false;
+    });
+  }
+
+  void _clearSelection() {
+    setState(() {
+      _selectedLot = null;
       _routeRequestId++;
       _showRoute = false;
       _roadRoute = null;
@@ -90,7 +101,8 @@ class _ParkingMapScreenState extends State<ParkingMapScreen> {
         _showRoute = false;
         _roadRoute = null;
         _routeError = null;
-        if (matches.isNotEmpty) _selectedLot = matches.first;
+        _selectedLot = null;
+        _routeRequestId++;
       }
     });
   }
@@ -99,7 +111,6 @@ class _ParkingMapScreenState extends State<ParkingMapScreen> {
   void initState() {
     super.initState();
     _catalog = ParkingMapCatalog(widget.lots);
-    _selectedLot = widget.lots.first;
   }
 
   @override
@@ -109,11 +120,9 @@ class _ParkingMapScreenState extends State<ParkingMapScreen> {
       _catalog = ParkingMapCatalog(widget.lots);
     }
     final selectedIndex = widget.lots.indexWhere(
-      (lot) => lot.id == _selectedLot.id,
+      (lot) => lot.id == _selectedLot?.id,
     );
-    _selectedLot = selectedIndex < 0
-        ? widget.lots.first
-        : widget.lots[selectedIndex];
+    _selectedLot = selectedIndex < 0 ? null : widget.lots[selectedIndex];
     if (widget.directionsLotId == null ||
         (widget.directionsLotId == oldWidget.directionsLotId &&
             widget.directionsOrigin == oldWidget.directionsOrigin)) {
@@ -132,6 +141,7 @@ class _ParkingMapScreenState extends State<ParkingMapScreen> {
       if (!mounted) return;
       setState(() {
         _selectedLot = lot;
+        _showLots = true;
         if (_selectedTags.isNotEmpty && !lot.tags.any(_selectedTags.contains)) {
           _selectedTags = {};
         }
@@ -152,6 +162,7 @@ class _ParkingMapScreenState extends State<ParkingMapScreen> {
     final matchingLots = _catalog.matching(_selectedTags);
     final canFilter = !_isGettingDirections && !_isDirectionsOpen;
     final tileConfig = loadMapTileConfig();
+    final selectedLot = _selectedLot;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(
@@ -163,14 +174,33 @@ class _ParkingMapScreenState extends State<ParkingMapScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            strings.parkingMapTitle,
-            style: Theme.of(context).textTheme.headlineSmall,
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  strings.parkingMapTitle,
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+              ),
+              IconButton(
+                key: const ValueKey('map-toggle-lots'),
+                tooltip: _showLots ? 'Hide parking lots' : 'Show parking lots',
+                icon: Icon(
+                  _showLots
+                      ? Icons.visibility_outlined
+                      : Icons.visibility_off_outlined,
+                ),
+                onPressed: () {
+                  _clearSelection();
+                  setState(() => _showLots = !_showLots);
+                },
+              ),
+            ],
           ),
           if (_showRoute) ...[
             const SizedBox(height: 4),
             Text(
-              strings.directionsTo(_selectedLot.name),
+              strings.directionsTo(selectedLot?.name ?? ''),
               style: Theme.of(context).textTheme.bodyLarge
                   ?.copyWith(color: colors.onSurfaceVariant),
             ),
@@ -223,6 +253,7 @@ class _ParkingMapScreenState extends State<ParkingMapScreen> {
                     child: FlutterMap(
                       mapController: _mapController,
                       options: MapOptions(
+                        onTap: (_, _) => _clearSelection(),
                         initialCenter: const LatLng(30.4120, -91.1812),
                         initialZoom: 15.2,
                         // Open with every lot pin fully on screen, clear of the
@@ -270,11 +301,11 @@ class _ParkingMapScreenState extends State<ParkingMapScreen> {
                             ],
                           ),
                         MarkerLayer(
-                          markers: matchingLots
+                          markers: (_showLots ? matchingLots : <ParkingLot>[])
                               .map((lot) {
                                 final location = _catalog.locations[lot.id];
                                 if (location == null) return null;
-                                final isSelected = lot.id == _selectedLot.id;
+                                final isSelected = lot.id == selectedLot?.id;
                                 final isFocused = lot.id == _focusedLotId;
                                 final eligibility = lot.eligibilityFor(
                                   widget.selectedPermits,
@@ -517,15 +548,16 @@ class _ParkingMapScreenState extends State<ParkingMapScreen> {
           const SizedBox(height: 8),
           if (matchingLots.isEmpty)
             Text(strings.noMatchingParking)
-          else ...[
+          else if (selectedLot != null) ...[
             _SelectedLotCard(
-              lot: _selectedLot,
-              isSaved: widget.savedLotIds.contains(_selectedLot.id),
-              permitEligibility: _selectedLot.eligibilityFor(
+              onDeselect: _clearSelection,
+              lot: selectedLot,
+              isSaved: widget.savedLotIds.contains(selectedLot.id),
+              permitEligibility: selectedLot.eligibilityFor(
                 widget.selectedPermits,
               ),
-              occupancyReport: widget.occupancyReports[_selectedLot.id],
-              onTap: () => widget.onLotSelected(_selectedLot),
+              occupancyReport: widget.occupancyReports[selectedLot.id],
+              onTap: () => widget.onLotSelected(selectedLot),
             ),
             const SizedBox(height: 8),
             SizedBox(
@@ -577,6 +609,7 @@ class _ParkingMapScreenState extends State<ParkingMapScreen> {
     final callback = widget.onReportAvailability;
     if (callback == null) return;
     final lot = _selectedLot;
+    if (lot == null) return;
     final current = widget.occupancyReports[lot.id];
     final status = await showAvailabilityReportSheet(
       context,
@@ -590,6 +623,8 @@ class _ParkingMapScreenState extends State<ParkingMapScreen> {
   Future<void> _openExternalDirections() async {
     if (_isGettingDirections || _isDirectionsOpen || _isLocating) return;
     final lot = _selectedLot;
+    if (lot == null) return;
+    final requestId = ++_routeRequestId;
     final destination = _catalog.locations[lot.id];
     if (destination == null) {
       _showLocationMessage('Directions are unavailable for this lot.');
@@ -599,7 +634,7 @@ class _ParkingMapScreenState extends State<ParkingMapScreen> {
     setState(() => _isGettingDirections = true);
     try {
       final origin = await widget.directionsService.currentLocation();
-      if (!mounted) return;
+      if (!mounted || requestId != _routeRequestId) return;
       setState(() {
         _userLocation.value = origin;
         _isGettingDirections = false;
@@ -618,15 +653,17 @@ class _ParkingMapScreenState extends State<ParkingMapScreen> {
         ),
       );
     } on DirectionsException catch (error) {
+      if (requestId != _routeRequestId) return;
       _showDirectionsError(error.message, onRetry: _openExternalDirections);
     } on Exception catch (error, stackTrace) {
+      if (requestId != _routeRequestId) return;
       recordAppError('Failed to open external directions', error, stackTrace);
       _showDirectionsError(
         'Could not get your location. Check location access and try again.',
         onRetry: _openExternalDirections,
       );
     } finally {
-      if (mounted) {
+      if (mounted && requestId == _routeRequestId) {
         setState(() {
           _isGettingDirections = false;
           _isDirectionsOpen = false;
@@ -640,6 +677,7 @@ class _ParkingMapScreenState extends State<ParkingMapScreen> {
     final requestId = ++_routeRequestId;
     bool isCurrent() => mounted && requestId == _routeRequestId;
     final lot = _selectedLot;
+    if (lot == null) return;
     final destination = _catalog.locations[lot.id];
     if (destination == null) {
       _showLocationMessage('Directions are unavailable for this lot.');
@@ -1032,6 +1070,7 @@ class _SelectedLotCard extends StatelessWidget {
     required this.lot,
     required this.isSaved,
     required this.onTap,
+    required this.onDeselect,
     required this.permitEligibility,
     this.occupancyReport,
   });
@@ -1039,6 +1078,7 @@ class _SelectedLotCard extends StatelessWidget {
   final ParkingLot lot;
   final bool isSaved;
   final VoidCallback onTap;
+  final VoidCallback onDeselect;
   final PermitEligibility permitEligibility;
   final OccupancyReport? occupancyReport;
 
@@ -1106,7 +1146,11 @@ class _SelectedLotCard extends StatelessWidget {
                 Icon(Icons.bookmark_rounded, color: colors.primary, size: 20),
                 const SizedBox(width: 6),
               ],
-              Icon(Icons.chevron_right_rounded, color: colors.onSurfaceVariant),
+              IconButton(
+                tooltip: 'Deselect parking lot',
+                onPressed: onDeselect,
+                icon: const Icon(Icons.close_rounded),
+              ),
             ],
           ),
         ),

@@ -8,8 +8,11 @@ import 'package:geauxpark/models/parking_lot.dart';
 import 'package:geauxpark/models/parking_permit.dart';
 import 'package:geauxpark/repositories/parking_repository.dart';
 import 'package:geauxpark/screens/parking_details_screen.dart';
+import 'package:geauxpark/screens/permit_preferences_screen.dart';
 import 'package:geauxpark/widgets/parking_lot_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'helpers/select_map_lot.dart';
 
 Finder verticalScrollable() => find.byWidgetPredicate(
   (widget) =>
@@ -17,6 +20,19 @@ Finder verticalScrollable() => find.byWidgetPredicate(
 );
 
 void main() {
+  testWidgets('no permits are selected by default', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const GeauxParkApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    final preferences = tester.widget<PermitPreferencesScreen>(
+      find.byType(PermitPreferencesScreen),
+    );
+    expect(preferences.isLoading, isFalse);
+    expect(preferences.selectedPermits, isEmpty);
+  });
+
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   testWidgets('official map lots can be searched, saved, and opened', (
@@ -293,6 +309,7 @@ void main() {
 
     await tester.tap(find.text('Map'));
     await tester.pumpAndSettle();
+    await selectMapLot(tester, 'Server Test Lot');
     expect(find.text('Server Test Lot'), findsOneWidget);
   });
 
