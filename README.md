@@ -116,10 +116,23 @@ GET /lots
 GET /lots?gameDay=true&permitType=commuter
 GET /lots/{id}
 GET /health
+GET /availability
+POST /availability
 ```
 
 `/parking-lots/{id}` is also supported for compatibility with the original
 details API contract. The source data is in [`server/data/lots.json`](server/data/lots.json).
+
+Availability reports are shared when clients use the same API. Each browser
+or installation gets one active vote per lot. A status must receive more than
+half the votes from the last five minutes. Ties and missing reports are treated
+as unknown. Open clients check every 10 seconds.
+
+The server stores recent votes in `server/data/.occupancy-reports.json` by
+default. For hosting, set `GEAUXPARK_REPORT_FILE` to a writable path on a
+persistent volume and run one server instance per file. Public hosting needs
+HTTPS and abuse controls. Browser IDs are anonymous and can be reset, so they
+do not verify student identity.
 
 ### Run on macOS
 

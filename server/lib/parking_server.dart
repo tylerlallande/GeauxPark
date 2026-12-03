@@ -65,9 +65,103 @@ class LotStore {
 }
 
 class ParkingServer {
-  ParkingServer(this.store);
+  ParkingServer(this.store, {this.reportFile})
+    : _reports = reportFile != null && reportFile.existsSync()
+          ? (jsonDecode(reportFile.readAsStringSync()) as List<dynamic>)
+                .cast<Map<String, dynamic>>()
+          : [];
 
   final LotStore store;
+  final File? reportFile;
+  List<Map<String, dynamic>> _reports;
+
+  bool _recent(Map<String, dynamic> report, DateTime now) =>
+      DateTime.parse(report['reportedAt'] as String)
+          .isAfter(now.subtract(const Duration(minutes: 5)));
+
+  Future<void> _availability(HttpRequest request) async {
+    final now = DateTime.now().toUtc();
+    if (request.method == 'POST') {
+      final bytes = <int>[];
+      await for (final chunk in request) {
+        if (bytes.length + chunk.length > 1024) {
+          await _writeJson(request, 413, {'error': 'Report is too large'});
+          return;
+        }
+        bytes.addAll(chunk);
+      }
+      Object? body;
+      try {
+        body = jsonDecode(utf8.decode(bytes));
+      } on FormatException {
+        body = null;
+      }
+      if (body is! Map<String, dynamic> ||
+          body['lotId'] is! String ||
+          store.findById(body['lotId'] as String) == null ||
+          body['reporter'] is! String ||
+          !RegExp(r'^[a-f0-9]{32}$').hasMatch(body['reporter'] as String) ||
+          !const {
+            'available',
+            'filling-up',
+            'very-busy',
+            'full',
+          }.contains(body['status'])) {
+        await _writeJson(request, 400, {'error': 'Invalid parking report'});
+        return;
+      }
+      final next = [
+        for (final report in _reports)
+          if (_recent(report, now) &&
+              (report['lotId'] != body['lotId'] ||
+                  report['reporter'] != body['reporter']))
+            report,
+        {
+          'lotId': body['lotId'],
+          'reporter': body['reporter'],
+          'status': body['status'],
+          'reportedAt': now.toIso8601String(),
+        },
+      ];
+      try {
+        final file = reportFile;
+        if (file != null) {
+          File('${file.path}.tmp')
+            ..writeAsStringSync(jsonEncode(next), flush: true)
+            ..renameSync(file.path);
+        }
+        _reports = next;
+      } on FileSystemException {
+        await _writeJson(request, 503, {'error': 'Could not store report'});
+        return;
+      }
+    } else if (request.method != 'GET') {
+      await _writeJson(request, 405, {'error': 'Method not allowed'});
+      return;
+    }
+    final groups = <String, List<Map<String, dynamic>>>{};
+    for (final report in _reports.where((report) => _recent(report, now))) {
+      (groups[report['lotId'] as String] ??= []).add(report);
+    }
+    final summaries = <Map<String, dynamic>>[];
+    for (final entry in groups.entries) {
+      final votes = <String, int>{};
+      for (final report in entry.value) {
+        final status = report['status'] as String;
+        votes.update(status, (count) => count + 1, ifAbsent: () => 1);
+      }
+      final winner = votes.keys
+          .where((status) => votes[status]! * 2 > entry.value.length)
+          .firstOrNull;
+      summaries.add({
+        'lotId': entry.key,
+        'status': winner ?? 'unknown',
+        'reportedAt': entry.value.last['reportedAt'],
+      });
+    }
+    request.response.headers.set(HttpHeaders.cacheControlHeader, 'no-store');
+    await _writeJson(request, 200, {'reports': summaries});
+  }
 
   Future<void> serve({String host = '0.0.0.0', int port = 8080}) async {
     final server = await HttpServer.bind(host, port);
@@ -85,6 +179,10 @@ class ParkingServer {
       return;
     }
 
+    if (request.uri.path == '/availability') {
+      await _availability(request);
+      return;
+    }
     if (request.method != 'GET') {
       await _writeJson(request, 405, {'error': 'Method not allowed'});
       return;
@@ -148,7 +246,7 @@ class ParkingServer {
   void _addCorsHeaders(HttpResponse response) {
     response.headers
       ..set(HttpHeaders.accessControlAllowOriginHeader, '*')
-      ..set(HttpHeaders.accessControlAllowMethodsHeader, 'GET, OPTIONS')
+      ..set(HttpHeaders.accessControlAllowMethodsHeader, 'GET, POST, OPTIONS')
       ..set(HttpHeaders.accessControlAllowHeadersHeader, 'Content-Type');
   }
 }
