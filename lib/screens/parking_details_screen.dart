@@ -43,7 +43,11 @@ class ParkingDetailsScreen extends StatefulWidget {
   final ValueChanged<(ParkingDetails, LatLng)>? onOpenMapDirections;
   final Set<ParkingPermit> selectedPermits;
   final OccupancyReport? occupancyReport;
-  final Future<bool> Function(ParkingLot lot, ParkingAvailabilityStatus status)?
+  final Future<bool> Function(
+    ParkingLot lot,
+    ParkingAvailabilityStatus status,
+    String? tip,
+  )?
   onReportAvailability;
 
   @override
@@ -201,15 +205,16 @@ class _ParkingDetailsScreenState extends State<ParkingDetailsScreen> {
   Future<void> _reportAvailability() async {
     final callback = widget.onReportAvailability;
     if (callback == null || _isReportingAvailability) return;
-    final status = await showAvailabilityReportSheet(
+    final submission = await showAvailabilityReportSheet(
       context,
       lotName: widget.lot.name,
       currentStatus: _occupancyReport?.status,
     );
-    if (!mounted || status == null) return;
+    if (!mounted || submission == null) return;
+    final (status, tip) = submission;
     setState(() => _isReportingAvailability = true);
     try {
-      final succeeded = await callback(widget.lot, status);
+      final succeeded = await callback(widget.lot, status, tip);
       if (!mounted) return;
       if (succeeded) {
         if (widget.repository is ApiParkingRepository) return;
@@ -218,6 +223,7 @@ class _ParkingDetailsScreenState extends State<ParkingDetailsScreen> {
             lotId: widget.lot.id,
             status: status,
             reportedAt: DateTime.now(),
+            tip: tip,
           );
         });
       } else {
@@ -476,6 +482,10 @@ class _DetailsContent extends StatelessWidget {
                 ?.copyWith(color: colors.onSurfaceVariant),
           ),
         ),
+        if (occupancyReport?.tip case final tip?) ...[
+          const SizedBox(height: 8),
+          Text('Anonymous tip: $tip'),
+        ],
         if (locationMessage != null) ...[
           const SizedBox(height: 4),
           Text(

@@ -24,16 +24,19 @@ class OccupancyReport {
     required this.lotId,
     required this.status,
     required this.reportedAt,
+    this.tip,
   });
 
   final String lotId;
   final ParkingAvailabilityStatus status;
   final DateTime reportedAt;
+  final String? tip;
 
   Map<String, dynamic> toJson() => {
     'lotId': lotId,
     'status': status.id,
     'reportedAt': reportedAt.toUtc().toIso8601String(),
+    if (tip != null) 'tip': tip,
   };
 
   static OccupancyReport? fromJson(Map<String, dynamic> json) {
@@ -53,6 +56,7 @@ class OccupancyReport {
       lotId: lotId,
       status: status,
       reportedAt: reportedAt,
+      tip: json['tip'] is String ? json['tip'] as String : null,
     );
   }
 }
