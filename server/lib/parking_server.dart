@@ -84,7 +84,7 @@ class ParkingServer {
     if (request.method == 'POST') {
       final bytes = <int>[];
       await for (final chunk in request) {
-        if (bytes.length + chunk.length > 1024) {
+        if (bytes.length + chunk.length > 4096) {
           await _writeJson(request, 413, {'error': 'Report is too large'});
           return;
         }
@@ -96,7 +96,11 @@ class ParkingServer {
       } on FormatException {
         body = null;
       }
+      final rawTip = body is Map<String, dynamic> ? body['tip'] : null;
+      final tip = rawTip is String ? rawTip.trim() : '';
       if (body is! Map<String, dynamic> ||
+          (rawTip != null && rawTip is! String) ||
+          tip.runes.length > 160 ||
           body['lotId'] is! String ||
           store.findById(body['lotId'] as String) == null ||
           body['reporter'] is! String ||
@@ -121,6 +125,7 @@ class ParkingServer {
           'reporter': body['reporter'],
           'status': body['status'],
           'reportedAt': now.toIso8601String(),
+          if (tip.isNotEmpty) 'tip': tip,
         },
       ];
       try {
@@ -157,6 +162,10 @@ class ParkingServer {
         'lotId': entry.key,
         'status': winner ?? 'unknown',
         'reportedAt': entry.value.last['reportedAt'],
+        'tip': entry.value.reversed
+            .map((report) => report['tip'])
+            .whereType<String>()
+            .firstOrNull,
       });
     }
     request.response.headers.set(HttpHeaders.cacheControlHeader, 'no-store');

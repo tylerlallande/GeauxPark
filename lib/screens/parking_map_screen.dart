@@ -45,7 +45,11 @@ class ParkingMapScreen extends StatefulWidget {
   final DirectionsService directionsService;
   final RoadRoutingService roadRoutingService;
   final Map<String, OccupancyReport> occupancyReports;
-  final Future<bool> Function(ParkingLot lot, ParkingAvailabilityStatus status)?
+  final Future<bool> Function(
+    ParkingLot lot,
+    ParkingAvailabilityStatus status,
+    String? tip,
+  )?
   onReportAvailability;
 
   @override
@@ -611,13 +615,14 @@ class _ParkingMapScreenState extends State<ParkingMapScreen> {
     final lot = _selectedLot;
     if (lot == null) return;
     final current = widget.occupancyReports[lot.id];
-    final status = await showAvailabilityReportSheet(
+    final submission = await showAvailabilityReportSheet(
       context,
       lotName: lot.name,
       currentStatus: current?.status,
     );
-    if (!mounted || status == null) return;
-    await callback(lot, status);
+    if (!mounted || submission == null) return;
+    final (status, tip) = submission;
+    await callback(lot, status, tip);
   }
 
   Future<void> _openExternalDirections() async {

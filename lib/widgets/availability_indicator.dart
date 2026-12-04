@@ -62,58 +62,80 @@ class AvailabilityIndicator extends StatelessWidget {
   }
 }
 
-Future<ParkingAvailabilityStatus?> showAvailabilityReportSheet(
+Future<(ParkingAvailabilityStatus, String?)?> showAvailabilityReportSheet(
   BuildContext context, {
   required String lotName,
   ParkingAvailabilityStatus? currentStatus,
-}) => showModalBottomSheet<ParkingAvailabilityStatus>(
-  context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
-  showDragHandle: true,
-  builder: (context) => SingleChildScrollView(
-    child: Padding(
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            'How busy is $lotName?',
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: 6),
-          Text(
-            'Choose what you can observe right now. Reports are timestamped on this device.',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
+}) {
+  String? tip;
+  return showModalBottomSheet<(ParkingAvailabilityStatus, String?)>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    showDragHandle: true,
+    builder: (context) => SingleChildScrollView(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          20,
+          4,
+          20,
+          24 + MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'How busy is $lotName?',
+              style: Theme.of(context).textTheme.titleLarge,
             ),
-          ),
-          const SizedBox(height: 14),
-          for (final status in ParkingAvailabilityStatus.values.where(
-            (status) => status != ParkingAvailabilityStatus.unknown,
-          ))
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: OutlinedButton.icon(
-                key: ValueKey('report-availability-${status.id}'),
-                onPressed: () => Navigator.pop(context, status),
-                icon: Icon(availabilityIcon(status)),
-                label: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    status == currentStatus
-                        ? '${status.label} (current report)'
-                        : status.label,
+            const SizedBox(height: 6),
+            Text(
+              'Add a tip if you like, then tap a status to submit.',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 14),
+            TextField(
+              maxLength: 160,
+              maxLines: 2,
+              decoration: const InputDecoration(
+                labelText: 'Anonymous tip (optional)',
+                helperText:
+                    'Leave out names, plate numbers, and contact details.',
+                helperMaxLines: 2,
+              ),
+              onChanged: (value) {
+                final trimmed = value.trim();
+                tip = trimmed.isEmpty ? null : trimmed;
+              },
+            ),
+            for (final status in ParkingAvailabilityStatus.values.where(
+              (status) => status != ParkingAvailabilityStatus.unknown,
+            ))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: OutlinedButton.icon(
+                  key: ValueKey('report-availability-${status.id}'),
+                  onPressed: () => Navigator.pop(context, (status, tip)),
+                  icon: Icon(availabilityIcon(status)),
+                  label: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      status == currentStatus
+                          ? '${status.label} (current report)'
+                          : status.label,
+                    ),
                   ),
                 ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     ),
-  ),
-);
+  );
+}
 
 String formatReportAge(DateTime reportedAt, DateTime now) {
   final age = now.difference(reportedAt.toLocal());

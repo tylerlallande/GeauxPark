@@ -442,9 +442,11 @@ void main() {
           lot: _testLot,
           repository: const _FakeParkingRepository(),
           initiallySaved: false,
-          onReportAvailability: (_, _) async {
+          onReportAvailability: (_, _, tip) async {
             attempts++;
-            throw Exception('report implementation details');
+            expect(tip, 'Use the east entrance');
+            if (attempts == 1) throw Exception('report implementation details');
+            return true;
           },
         ),
       ),
@@ -456,6 +458,15 @@ void main() {
         find.byKey(const ValueKey('details-report-availability')),
       );
       await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byType(TextField),
+        '  Use the east entrance  ',
+      );
+      await Scrollable.ensureVisible(
+        tester.element(
+          find.byKey(const ValueKey('report-availability-filling-up')),
+        ),
+      );
       await tester.tap(
         find.byKey(const ValueKey('report-availability-filling-up')),
       );
@@ -472,6 +483,7 @@ void main() {
 
     await submitReport();
     expect(attempts, 2);
+    expect(find.text('Anonymous tip: Use the east entrance'), findsOneWidget);
   });
 }
 

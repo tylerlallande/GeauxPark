@@ -269,6 +269,7 @@ class _AppShellState extends State<AppShell> {
   Future<bool> _submitOccupancyReport(
     ParkingLot lot,
     ParkingAvailabilityStatus status,
+    String? tip,
   ) async {
     final preferences = _preferences;
     if (preferences == null || _savingReportLotIds.contains(lot.id)) {
@@ -279,6 +280,7 @@ class _AppShellState extends State<AppShell> {
       lotId: lot.id,
       status: status,
       reportedAt: DateTime.now(),
+      tip: tip,
     );
     try {
       final repository = widget.parkingRepository;
